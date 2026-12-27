@@ -8,11 +8,11 @@ INSERT INTO roles (nombre_rol, descripcion) VALUES
 -- Insertar usuarios (las contraseñas están hasheadas con bcryptjs)
 -- Contraseña de ejemplo para todas: "password123"
 INSERT INTO usuarios (nombre, email, contraseña_hash) VALUES
-('Juan Pérez', 'juan@example.com', '$2a$10$hY9VJbK7CxJkZkQZqZqZzOKBpZkqZqZzOKBpZkqZqZqZqZq'),
-('María García', 'maria@example.com', '$2a$10$hY9VJbK7CxJkZkQZqZqZzOKBpZkqZqZzOKBpZkqZqZqZqZq'),
-('Carlos López', 'carlos@example.com', '$2a$10$hY9VJbK7CxJkZkQZqZqZzOKBpZkqZqZzOKBpZkqZqZqZqZq'),
-('Ana Martínez', 'ana@example.com', '$2a$10$hY9VJbK7CxJkZkQZqZqZzOKBpZkqZqZzOKBpZkqZqZqZqZq'),
-('Luis Rodríguez', 'luis@example.com', '$2a$10$hY9VJbK7CxJkZkQZqZqZzOKBpZkqZqZzOKBpZkqZqZqZqZq');
+('Juan Pérez', 'juan@example.com', '$2a$10$Zpp6DqIgZpJM.4L38oCIEeyIjuomgunG3Z2ZsN2oZRh2L9R5IsOh2'),
+('María García', 'maria@example.com', '$2a$10$Zpp6DqIgZpJM.4L38oCIEeyIjuomgunG3Z2ZsN2oZRh2L9R5IsOh2'),
+('Carlos López', 'carlos@example.com', '$2a$10$Zpp6DqIgZpJM.4L38oCIEeyIjuomgunG3Z2ZsN2oZRh2L9R5IsOh2'),
+('Ana Martínez', 'ana@example.com', '$2a$10$Zpp6DqIgZpJM.4L38oCIEeyIjuomgunG3Z2ZsN2oZRh2L9R5IsOh2'),
+('Luis Rodríguez', 'luis@example.com', '$2a$10$Zpp6DqIgZpJM.4L38oCIEeyIjuomgunG3Z2ZsN2oZRh2L9R5IsOh2');
 
 -- Asignar roles a usuarios
 INSERT INTO usuario_roles (id_usuario, id_rol) VALUES

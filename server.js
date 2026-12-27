@@ -9,11 +9,21 @@ const postsRoutes = require('./routes/posts');
 const comentariosRoutes = require('./routes/comentarios');
 const archivosRoutes = require('./routes/archivos');
 const rolesRoutes = require('./routes/roles');
+const authRoutes = require('./routes/auth');
 
 const app = express();
 
+// CORS específico para credenciales
+const corsOptions = {
+  origin: 'http://localhost:3001',
+  credentials: true,
+  methods: ['GET', 'POST', 'PUT', 'DELETE', 'OPTIONS'],
+  allowedHeaders: ['Content-Type', 'Authorization'],
+};
+
 // Middleware
-app.use(cors());
+app.use(cors(corsOptions));
+app.options('*', cors(corsOptions)); // Responder preflight con los mismos headers
 app.use(express.json());
 
 // Swagger
@@ -26,6 +36,7 @@ app.use('/api/posts', postsRoutes);
 app.use('/api/comentarios', comentariosRoutes);
 app.use('/api/archivos', archivosRoutes);
 app.use('/api/roles', rolesRoutes);
+app.use('/api/auth', authRoutes);
 
 /**
  * @swagger

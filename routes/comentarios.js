@@ -72,6 +72,47 @@ router.get('/', ComentarioController.obtenerTodos);
 
 /**
  * @swagger
+ * /api/comentarios/post/{idPost}:
+ *   get:
+ *     summary: Obtener comentarios de un post específico
+ *     tags:
+ *       - Comentarios
+ *     parameters:
+ *       - in: path
+ *         name: idPost
+ *         required: true
+ *         schema:
+ *           type: integer
+ *         description: ID del post
+ *     responses:
+ *       200:
+ *         description: Lista de comentarios del post con información del autor
+ *         content:
+ *           application/json:
+ *             schema:
+ *               type: array
+ *               items:
+ *                 type: object
+ *                 properties:
+ *                   id_comentario:
+ *                     type: integer
+ *                   id_post:
+ *                     type: integer
+ *                   id_usuario:
+ *                     type: integer
+ *                   texto:
+ *                     type: string
+ *                   fecha:
+ *                     type: string
+ *                     format: date-time
+ *                   nombre:
+ *                     type: string
+ *                     description: Nombre del autor del comentario
+ */
+router.get('/post/:idPost', ComentarioController.obtenerPorPost);
+
+/**
+ * @swagger
  * /api/comentarios/{id}:
  *   get:
  *     summary: Obtener comentario por ID
@@ -145,30 +186,5 @@ router.put('/:id', ComentarioController.actualizar);
  *         description: Comentario no encontrado
  */
 router.delete('/:id', ComentarioController.eliminar);
-
-/**
- * @swagger
- * /api/comentarios/post/{idPost}:
- *   get:
- *     summary: Obtener comentarios de un post
- *     tags:
- *       - Comentarios
- *     parameters:
- *       - in: path
- *         name: idPost
- *         required: true
- *         schema:
- *           type: integer
- *     responses:
- *       200:
- *         description: Comentarios del post
- *         content:
- *           application/json:
- *             schema:
- *               type: array
- *               items:
- *                 $ref: '#/components/schemas/Comentario'
- */
-router.get('/post/:idPost', ComentarioController.obtenerPorPost);
 
 module.exports = router;
